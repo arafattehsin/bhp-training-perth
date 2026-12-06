@@ -1,0 +1,5 @@
+.azure/
+.local/
+__pycache__/
+*.sqlite*
+.venv/

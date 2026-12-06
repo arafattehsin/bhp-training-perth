@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Collection desk</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Collection desk</h1>
+          <p id="deployment">Connecting to the hosted agent…</p>
+        </div>
+        <button id="fresh">New conversation</button>
+      </header>
+      <div class="layout">
+        <section aria-labelledby="chat-title">
+          <h2 id="chat-title">Customer service</h2>
+          <div id="transcript" role="log" aria-live="polite"></div>
+          <div id="review" hidden>
+            <strong id="change"></strong>
+            <div class="actions">
+              <button id="deny">Deny</button
+              ><button class="primary" id="approve">Approve</button>
+            </div>
+          </div>
+          <form id="composer">
+            <label for="message">Your message</label
+            ><textarea
+              id="message"
+              rows="2"
+              maxlength="2000"
+              placeholder="Ask about your collection"
+            ></textarea>
+            <div class="actions">
+              <button type="button" id="talk">Talk</button
+              ><button class="primary" type="submit" id="send">Send</button>
+            </div>
+          </form>
+          <p id="status" role="status"></p>
+        </section>
+        <aside>
+          <h2>Order record</h2>
+          <dl>
+            <dt>Order</dt>
+            <dd>1042</dd>
+            <dt>Status</dt>
+            <dd id="order-status">—</dd>
+            <dt>Collection point</dt>
+            <dd id="desk">—</dd>
+            <dt>Recorded changes</dt>
+            <dd id="changes">—</dd>
+          </dl>
+          <button id="refresh">Check order</button>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

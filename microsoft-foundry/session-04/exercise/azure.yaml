@@ -1,0 +1,26 @@
+name: bhp-collection-exercise
+infra:
+  provider: microsoft.foundry
+services:
+  collection-assistant:
+    name: collection-assistant
+    host: azure.ai.agent
+    kind: hosted
+    language: python
+    project: ./hosted
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+      dependencyResolution: remote_build
+    container:
+      resources:
+        cpu: "0.5"
+        memory: 1Gi
+    protocols:
+      - protocol: invocations
+        version: 2.0.0
+    env:
+      PYTHONNOUSERSITE: "1"
+      TOOLBOX_ENDPOINT: ${COLLECTION_TOOLBOX_ENDPOINT}
+      SPEECH_RESOURCE_ID: ${COLLECTION_SPEECH_ID}
+      SPEECH_REGION: ${COLLECTION_SPEECH_REGION}

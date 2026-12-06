@@ -1,0 +1,207 @@
+{
+  "recordedAt": "2026-12-06T08:35:55.3023609+00:00",
+  "source": "Learner sandbox in Australia East, Model Router Auto",
+  "apiDurationSeconds": 37.0,
+  "usage": [
+    {
+      "pathAndModel": "decision / microsoft-decision-1.1",
+      "calls": 3,
+      "inputTokens": 283.0,
+      "outputTokens": 3.0,
+      "callsWithoutUsage": 0
+    },
+    {
+      "pathAndModel": "fixed / gpt-5-mini-2025-08-07",
+      "calls": 4,
+      "inputTokens": 492.0,
+      "outputTokens": 1272.0,
+      "callsWithoutUsage": 0
+    },
+    {
+      "pathAndModel": "router / gpt-4.1-nano",
+      "calls": 1,
+      "inputTokens": 124.0,
+      "outputTokens": 22.0,
+      "callsWithoutUsage": 0
+    },
+    {
+      "pathAndModel": "router / gpt-5.6-luna",
+      "calls": 2,
+      "inputTokens": 257.0,
+      "outputTokens": 93.0,
+      "callsWithoutUsage": 0
+    }
+  ],
+  "runs": [
+    {
+      "emailId": "coast",
+      "emailBody": "We’ll dispatch the boxes on Friday. I’ll confirm the arrival date once the carrier collects them.",
+      "instruction": "Choose one of the three delivery statuses and copy one exact quote from the supplier email that supports your choice.",
+      "result": {
+        "path": "fixed",
+        "model": "gpt-5-mini-2025-08-07",
+        "status": "Friday confirmed",
+        "quote": "We’ll dispatch the boxes on Friday.",
+        "quoteInEmail": true,
+        "elapsedMs": 7082,
+        "inputTokens": 113,
+        "outputTokens": 372,
+        "responseId": "resp_068818150baca0ec016b151e47f9b487d19dec37543a14260f",
+        "routerDeployment": null
+      }
+    },
+    {
+      "emailId": "coast",
+      "emailBody": "We’ll dispatch the boxes on Friday. I’ll confirm the arrival date once the carrier collects them.",
+      "instruction": "Choose one of the three delivery statuses and copy one exact quote from the supplier email that supports your choice. Choose Friday confirmed only when the supplier explicitly confirms that the boxes will arrive on Friday.",
+      "result": {
+        "path": "fixed",
+        "model": "gpt-5-mini-2025-08-07",
+        "status": "Arrival unconfirmed",
+        "quote": "I’ll confirm the arrival date once the carrier collects them.",
+        "quoteInEmail": true,
+        "elapsedMs": 5595,
+        "inputTokens": 130,
+        "outputTokens": 398,
+        "responseId": "resp_0f42e7294fad70af016b151e4ef12887d1b623c4992e9f5ee6",
+        "routerDeployment": null
+      }
+    },
+    {
+      "emailId": "coast",
+      "emailBody": "We’ll dispatch the boxes on Friday. I’ll confirm the arrival date once the carrier collects them.",
+      "instruction": "Choose one of the three delivery statuses and copy one exact quote from the supplier email that supports your choice. Choose Friday confirmed only when the supplier explicitly confirms that the boxes will arrive on Friday.",
+      "result": {
+        "path": "router",
+        "model": "gpt-5.6-luna",
+        "status": "Arrival unconfirmed",
+        "quote": "I’ll confirm the arrival date once the carrier collects them.",
+        "quoteInEmail": true,
+        "elapsedMs": 3424,
+        "inputTokens": 130,
+        "outputTokens": 65,
+        "responseId": "resp_04e1794217761a7d016b151e54a05087d1931473adbd8f888a",
+        "routerDeployment": "auto"
+      }
+    },
+    {
+      "emailId": "coast",
+      "emailBody": "We’ll dispatch the boxes on Friday. I’ll confirm the arrival date once the carrier collects them.",
+      "instruction": "Has the supplier confirmed Friday delivery?",
+      "result": {
+        "path": "decision",
+        "model": "microsoft-decision-1.1",
+        "status": "Arrival unconfirmed",
+        "quote": null,
+        "quoteInEmail": null,
+        "elapsedMs": 1753,
+        "inputTokens": 99,
+        "outputTokens": 1,
+        "responseId": null,
+        "routerDeployment": null
+      }
+    },
+    {
+      "emailId": "northline",
+      "emailBody": "Your four boxes will arrive at West Stores on Friday morning.",
+      "instruction": "Choose one of the three delivery statuses and copy one exact quote from the supplier email that supports your choice. Choose Friday confirmed only when the supplier explicitly confirms that the boxes will arrive on Friday.",
+      "result": {
+        "path": "fixed",
+        "model": "gpt-5-mini-2025-08-07",
+        "status": "Friday confirmed",
+        "quote": "Your four boxes will arrive at West Stores on Friday morning.",
+        "quoteInEmail": true,
+        "elapsedMs": 4233,
+        "inputTokens": 122,
+        "outputTokens": 219,
+        "responseId": "resp_0a0d9caafa38a7cc016b151e59b43487d1a1d705c37803b55c",
+        "routerDeployment": null
+      }
+    },
+    {
+      "emailId": "northline",
+      "emailBody": "Your four boxes will arrive at West Stores on Friday morning.",
+      "instruction": "Choose one of the three delivery statuses and copy one exact quote from the supplier email that supports your choice. Choose Friday confirmed only when the supplier explicitly confirms that the boxes will arrive on Friday.",
+      "result": {
+        "path": "router",
+        "model": "gpt-4.1-nano",
+        "status": "Friday confirmed",
+        "quote": "Your four boxes will arrive at West Stores on Friday morning.",
+        "quoteInEmail": true,
+        "elapsedMs": 2835,
+        "inputTokens": 124,
+        "outputTokens": 22,
+        "responseId": "resp_040c163f92220f20016b151e5e3f8487d19475002299723358",
+        "routerDeployment": "auto"
+      }
+    },
+    {
+      "emailId": "northline",
+      "emailBody": "Your four boxes will arrive at West Stores on Friday morning.",
+      "instruction": "Has the supplier confirmed Friday delivery?",
+      "result": {
+        "path": "decision",
+        "model": "microsoft-decision-1.1",
+        "status": "Friday confirmed",
+        "quote": null,
+        "quoteInEmail": null,
+        "elapsedMs": 1589,
+        "inputTokens": 89,
+        "outputTokens": 1,
+        "responseId": null,
+        "routerDeployment": null
+      }
+    },
+    {
+      "emailId": "redgum",
+      "emailBody": "We’ve moved your delivery from Friday to Monday. The driver will arrive Monday morning.",
+      "instruction": "Choose one of the three delivery statuses and copy one exact quote from the supplier email that supports your choice. Choose Friday confirmed only when the supplier explicitly confirms that the boxes will arrive on Friday.",
+      "result": {
+        "path": "fixed",
+        "model": "gpt-5-mini-2025-08-07",
+        "status": "Friday ruled out",
+        "quote": "We’ve moved your delivery from Friday to Monday.",
+        "quoteInEmail": true,
+        "elapsedMs": 5563,
+        "inputTokens": 127,
+        "outputTokens": 283,
+        "responseId": "resp_0e27b3b27ebd6228016b151e627eec87d19c09866192a67583",
+        "routerDeployment": null
+      }
+    },
+    {
+      "emailId": "redgum",
+      "emailBody": "We’ve moved your delivery from Friday to Monday. The driver will arrive Monday morning.",
+      "instruction": "Choose one of the three delivery statuses and copy one exact quote from the supplier email that supports your choice. Choose Friday confirmed only when the supplier explicitly confirms that the boxes will arrive on Friday.",
+      "result": {
+        "path": "router",
+        "model": "gpt-5.6-luna",
+        "status": "Friday ruled out",
+        "quote": "We’ve moved your delivery from Friday to Monday.",
+        "quoteInEmail": true,
+        "elapsedMs": 2814,
+        "inputTokens": 127,
+        "outputTokens": 28,
+        "responseId": "resp_0adbfeaa70208044016b151e68114487d1a8c1c54968feec3b",
+        "routerDeployment": "auto"
+      }
+    },
+    {
+      "emailId": "redgum",
+      "emailBody": "We’ve moved your delivery from Friday to Monday. The driver will arrive Monday morning.",
+      "instruction": "Has the supplier confirmed Friday delivery?",
+      "result": {
+        "path": "decision",
+        "model": "microsoft-decision-1.1",
+        "status": "Friday ruled out",
+        "quote": null,
+        "quoteInEmail": null,
+        "elapsedMs": 1931,
+        "inputTokens": 95,
+        "outputTokens": 1,
+        "responseId": null,
+        "routerDeployment": null
+      }
+    }
+  ]
+}
