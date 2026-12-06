@@ -20,6 +20,8 @@ Start here before your first Microsoft Foundry exercise, even if you already com
 
 3. Reopen VS Code after installing tools and select **Terminal → New Terminal**. On Windows, type `pwsh` and press **Enter**. On Mac, type `pwsh` and press **Return**. Run these checks in that PowerShell terminal.
 
+   ![VS Code on Windows with the training folder open and New Terminal highlighted in the Terminal menu](../../docs/images/windows/new-terminal.png)
+
    ```powershell
    $PSVersionTable.PSVersion
    az version
@@ -29,6 +31,10 @@ Start here before your first Microsoft Foundry exercise, even if you already com
    ```
 
    Look for PowerShell **7.2+**, an Azure CLI version, a **10.x** entry in the SDK list, Node **v22.12 or later in the 22.x line**, and an npm version. In VS Code, open **Foundry Toolkit** from the Activity Bar and look for **My Resources**. Use your course GitHub account for Copilot when asked. The app will need access to the NuGet and npm package feeds on exercise day.
+
+   This Windows example has PowerShell 7, the .NET 10 SDK and Node.js 22. Your patch versions may differ.
+
+   ![Windows PowerShell 7 terminal showing the installed Azure CLI, .NET SDKs, Node.js and npm versions](../../docs/images/windows/foundry-tool-checks.png)
 
 **When these checks pass, your laptop is ready.** Once your trainer issues your lab subscription, continue below.
 
@@ -48,6 +54,10 @@ $lab = @{
 ./Start-FoundryLab.ps1 @lab -UseDeviceCode
 ```
 
+On Windows, the first prompt waits for the **subscription ID**. Paste it and press **Enter**, then paste the **tenant ID** at the next prompt.
+
+![PowerShell in the Foundry setup folder waiting for the allocated Azure subscription ID](../../docs/images/windows/foundry-subscription-prompt.png)
+
 3. Compare the printed subscription ID with your allocation. Setup creates the dedicated `rg-bhp-foundry-participant` group and grants **Foundry User** on the resource to you and the project’s managed identity. It deploys `gpt-5-mini` as `chat`, with Global Standard pay-per-token billing and 100,000 tokens per minute of requested capacity. Global Standard can process requests outside the selected region. Use the supplied synthetic material. [Foundry roles](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry) · [Deployment types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types)
 4. Save the **project resource ID**, **project endpoint**, deployment name and response ID. A completed model response proves your lab identity can use the deployment. The script also prints elapsed time and token counts.
 
@@ -65,6 +75,10 @@ az account show --query '{subscription:id,tenant:tenantId}' -o table
 The Foundry website has its own sign-in. Open a separate browser profile or private window and sign in with the issued lab account. In **All resources**, find the row named **training**. Check its **Subscription** and **Region** against your setup output, then click **training**. At **Home**, compare the **Project endpoint** with the one in your terminal. If another project opens automatically, use the project picker to return to **All resources**. [Open Foundry](https://ai.azure.com/)
 
 In the VS Code Azure view, select your lab account and tenant. In **Foundry Toolkit → My Resources → Set Foundry Project → Switch project**, select your issued subscription and the existing `training` project. When Foundry MCP prompts for Azure sign-in, use the same lab identity. [Toolkit project selection](https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/set-up-foundry-project-visual-studio-code) · [MCP sign-in](https://learn.microsoft.com/en-us/azure/foundry/mcp/get-started)
+
+In **My Resources**, expand **training** and select **Models**. Under **Deployments**, look for **chat** with a successful status. The region beside the project name should match your lab allocation.
+
+![Foundry Toolkit on Windows showing training in Australia East and a successful chat deployment of gpt-5-mini](../../docs/images/windows/foundry-project.png)
 
 For the hosted-agent exercise, check that `azd version` reports 1.37 or later and that `azd ai agent version` works. If the extension is missing, install it with `azd ext install microsoft.foundry`. [Foundry CLI extensions](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/install-cli-foundry-extensions)
 
