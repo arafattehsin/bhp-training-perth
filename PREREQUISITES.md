@@ -8,7 +8,7 @@ Use the GitHub account your organisation has enabled for Copilot. Windows users 
 
 ### 1. Get the training files
 
-Clone this repository, or choose **Code → Download ZIP** on GitHub and extract it. Open the folder containing this file in VS Code. If you download the materials before your trainer releases the exercises, run `git pull` in your clone or download a fresh ZIP once they are available. Each Copilot guide will be under **github-copilot → session-XX → exercise → README.md**.
+Clone this repository, or choose **Code → Download ZIP** on GitHub and extract it. Open the folder containing this file in VS Code. If you already have an earlier copy, run `git pull` in your clone or download and extract a fresh ZIP. Each Copilot guide is under **github-copilot → session-XX → exercise → README.md**.
 
 ### 2. Install the software
 
