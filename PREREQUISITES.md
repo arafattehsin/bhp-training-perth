@@ -33,6 +33,10 @@ code.cmd --version
 
 Each command should print a version. The first number after the `v` in the Node.js result must be **22 or higher**. If a command is missing in the new window, revisit that installer’s command-line or PATH option. For the live hook, also run `copilot.exe --version` before opening the crew-bus launcher. The launcher looks for that executable when it creates your VS Code terminal profile.
 
+On Windows, compare your output with this example. The exact versions can differ. VS Code prints its version on the first line, followed by a commit ID and your CPU architecture.
+
+![Windows PowerShell returning versions for Git, Node.js, npm and VS Code](docs/images/windows/copilot-tool-checks.png)
+
 ### Set up your Mac
 
 1. If you downloaded a ZIP, double-click it in Finder to extract it. Keep the repository together, for example in Documents.
@@ -63,6 +67,10 @@ pwsh --version
 ### 3. Sign in to Copilot in VS Code
 
 1. Open **VS Code**. Press **Ctrl+Shift+P** on Windows or **Command+Shift+P** on Mac, choose **GitHub Copilot: Sign in** and complete the browser sign-in with your training account. If VS Code offers **Use AI Features** or **Set up Copilot**, select it first. [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot)
+   On Windows, you can also open **Chat** with **Ctrl+Alt+I**. If the sign-in prompt appears above the message box, choose **Sign In** and use your training GitHub account.
+
+   ![VS Code Chat on Windows with the Sign In button above the message box](docs/images/windows/copilot-sign-in.png)
+
 2. Open **Chat** and start a **New Chat**. Check that you can select the **Copilot** session target and **Agent**. Open the model picker and check for **Copilot Fusion** or your organisation’s approved model.
 3. Open the **GitHub Copilot desktop app** separately. Confirm that you are signed in there too. Look for **Projects**, **Automations** and the option to add a local folder under **New**. On a managed account, your training contact can confirm access if a feature is missing.
 
