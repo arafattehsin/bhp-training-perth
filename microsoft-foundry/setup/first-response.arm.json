@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "participantId": { "type": "string" },
+    "existingAccounts": { "type": "string", "defaultValue": "" }
+  },
+  "variables": {
+    "account": "[concat('bhpf', uniqueString(resourceGroup().id))]",
+    "accountType": "Microsoft.CognitiveServices/accounts",
+    "accountId": "[resourceId(variables('accountType'), variables('account'))]",
+    "projectId": "[resourceId('Microsoft.CognitiveServices/accounts/projects', variables('account'), 'training')]",
+    "foundryUserRole": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '53ca6127-db72-4b80-b1b0-d745d6d5456d')]"
+  },
+  "resources": [
+    {
+      "condition": "[not(contains(split(parameters('existingAccounts'), ','), variables('account')))]",
+      "type": "Microsoft.CognitiveServices/accounts",
+      "apiVersion": "2025-06-01",
+      "name": "[variables('account')]",
+      "location": "[resourceGroup().location]",
+      "kind": "AIServices",
+      "sku": { "name": "S0" },
+      "identity": { "type": "SystemAssigned" },
+      "properties": {
+        "allowProjectManagement": true,
+        "customSubDomainName": "[variables('account')]",
+        "disableLocalAuth": true,
+        "publicNetworkAccess": "Enabled"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(variables('accountId'), parameters('participantId'), variables('foundryUserRole'))]",
+      "scope": "[format('Microsoft.CognitiveServices/accounts/{0}', variables('account'))]",
+      "dependsOn": ["[variables('accountId')]"],
+      "properties": {
+        "roleDefinitionId": "[variables('foundryUserRole')]",
+        "principalId": "[parameters('participantId')]",
+        "principalType": "User"
+      }
+    },
+    {
+      "type": "Microsoft.CognitiveServices/accounts/projects",
+      "apiVersion": "2025-06-01",
+      "name": "[format('{0}/training', variables('account'))]",
+      "location": "[resourceGroup().location]",
+      "dependsOn": ["[variables('accountId')]"],
+      "identity": { "type": "SystemAssigned" },
+      "properties": { "displayName": "Equipment documentation training" }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(variables('accountId'), variables('projectId'), variables('foundryUserRole'))]",
+      "scope": "[format('Microsoft.CognitiveServices/accounts/{0}', variables('account'))]",
+      "dependsOn": ["[variables('projectId')]"],
+      "properties": {
+        "roleDefinitionId": "[variables('foundryUserRole')]",
+        "principalId": "[reference(variables('projectId'), '2025-06-01', 'Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.CognitiveServices/accounts/deployments",
+      "apiVersion": "2025-06-01",
+      "name": "[format('{0}/chat', variables('account'))]",
+      "dependsOn": ["[resourceId('Microsoft.CognitiveServices/accounts/projects', variables('account'), 'training')]"],
+      "sku": { "name": "GlobalStandard", "capacity": 100 },
+      "properties": {
+        "model": { "format": "OpenAI", "name": "gpt-5-mini", "version": "2025-08-07" },
+        "versionUpgradeOption": "NoAutoUpgrade"
+      }
+    }
+  ],
+  "outputs": {
+    "projectId": {
+      "type": "string",
+      "value": "[variables('projectId')]"
+    },
+    "projectEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.CognitiveServices/accounts/projects', variables('account'), 'training'), '2025-06-01').endpoints['AI Foundry API']]"
+    }
+  }
+}
