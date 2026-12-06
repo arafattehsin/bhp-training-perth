@@ -1,0 +1,8 @@
+[
+  {"id":"MR-101","summary":"Replace the label printer in the workshop","status":"open","priority":"high","handoverNote":"The spare printer is at the workshop desk. Confirm a test label before closing the job."},
+  {"id":"MR-102","summary":"Repaint the parts cabinet labels","status":"open","priority":"low","handoverNote":"Use the cabinet label sheet in the stationery drawer."},
+  {"id":"MR-103","summary":"Repair the trolley wheel","status":"in-progress","priority":"high","handoverNote":"The new wheel is fitted. The afternoon shift will check the trolley before returning it."},
+  {"id":"MR-104","summary":"Replace the meeting room cable","status":"closed","priority":"medium","handoverNote":"The meeting room display was tested after the cable replacement."},
+  {"id":"MR-105","summary":"Restock the tool sign-out cards","status":"open","priority":"medium","handoverNote":"Blank sign-out cards are in the admin cupboard."},
+  {"id":"MR-106","summary":"Replace the storeroom scanner cradle","status":"closed","priority":"high","handoverNote":"The replacement cradle was tested. No further action is due."}
+]

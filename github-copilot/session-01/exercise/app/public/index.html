@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c2822">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/desk.css">
+  <title>Maintenance queue · Fieldwork</title>
+  <script type="module" src="/queue.mjs"></script>
+</head>
+<body>
+  <header class="masthead"><strong><i class="mark" aria-hidden="true"></i>Fieldwork</strong><span>Workshop desk</span></header>
+  <main>
+    <h1>Maintenance queue</h1>
+    <p class="intro">Review maintenance requests for the workshop.</p>
+    <section class="panel" aria-label="Maintenance requests">
+      <form id="filters" aria-label="Queue filters"></form>
+      <p id="count" role="status">Loading requests…</p>
+      <table aria-label="Request list">
+        <thead><tr><th scope="col">ID</th><th scope="col">Request</th><th scope="col">Status</th><th scope="col">Priority</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="message" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

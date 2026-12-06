@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Monthly spending update</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Monthly spending update</h1><time id="month"></time></header>
+    <section id="teams" aria-label="Team notes and findings"></section>
+    <section class="action" aria-label="Workflow">
+      <p id="status" role="status">Opening the dashboard…</p>
+      <form id="review" hidden>
+        <fieldset><legend>Which team do we need to follow up with?</legend><div id="choices"></div></fieldset>
+        <button id="resume" disabled>Resume</button>
+      </form>
+      <article id="result" hidden><h2>Manager update</h2><p id="report"></p></article>
+      <button id="start" hidden>Run monthly update</button>
+      <p id="problem" role="alert" hidden></p>
+    </section>
+  </main>
+  <template id="team-card">
+    <article class="team"><h2></h2><p class="amount"></p><p class="direction"></p>
+      <details><summary>View team note</summary><blockquote></blockquote></details>
+      <div class="finding" hidden><h3>Agent finding</h3><p></p></div>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "first-part": {
+    "status": 202,
+    "body": { "nextExpectedRanges": ["3276800-"] }
+  },
+  "created": {
+    "status": 201,
+    "body": { "id": "photo-cv04", "name": "Conveyor guard.jpg", "size": 6553600, "file": { "mimeType": "image/jpeg" } }
+  },
+  "updated": {
+    "status": 200,
+    "body": { "id": "photo-cv04", "name": "Conveyor guard.jpg", "size": 6553600, "file": { "mimeType": "image/jpeg" } }
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night shift crew bus</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="board.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><span class="route">Route N12</span><h1>Night shift crew bus</h1></header>
+    <div class="views" aria-live="polite">
+      <section class="departure" aria-labelledby="board-title">
+        <h2 id="board-title">Departure board</h2>
+        <dl><dt>Departure</dt><dd>18:40 <small>AWST</small></dd>
+        <dt>Current pickup</dt><dd id="board-stop"></dd></dl>
+      </section>
+      <section class="ticket" aria-labelledby="ticket-title">
+        <h2 id="ticket-title">Passenger boarding pass</h2>
+        <div class="stub"><span>Route N12</span><span>18:40 AWST</span></div>
+        <p id="pass-stop"></p><p id="previous-stop" hidden></p>
+      </section>
+    </div>
+    <form id="dispatch">
+      <label for="destination">Reassign pickup to</label>
+      <div class="controls">
+        <select id="destination"></select>
+        <button type="submit">Move pickup</button>
+        <button type="button" id="reset">Reset trip</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

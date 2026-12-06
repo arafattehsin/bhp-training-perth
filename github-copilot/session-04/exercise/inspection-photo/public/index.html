@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspection photo · Field inspections</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div class="wrap mast"><span class="mark" aria-hidden="true"></span>Field inspections</div></header>
+  <main class="wrap">
+    <h1>Inspection photo</h1>
+    <p class="location">Conveyor CV-04 · Transfer station</p>
+    <div class="layout">
+      <figure>
+        <img src="/guard.webp" width="1050" height="700" alt="A dent along the lower edge of the yellow mesh guard beside conveyor CV-04.">
+        <figcaption>Conveyor guard.jpg</figcaption>
+      </figure>
+      <section aria-labelledby="replay-title">
+        <h2 id="replay-title">Upload replay</h2>
+        <label for="final-response">Final response</label>
+        <select id="final-response">
+          <option value="created">201 Created</option>
+          <option value="updated">200 OK</option>
+        </select>
+        <p role="status" id="status" data-state="ready">Ready to replay the upload.</p>
+        <h3>Service response</h3>
+        <pre id="response">No response yet.</pre>
+        <button id="advance" type="button">Replay inspection upload</button>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

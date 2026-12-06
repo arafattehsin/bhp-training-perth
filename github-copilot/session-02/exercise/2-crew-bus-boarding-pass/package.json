@@ -1,0 +1,12 @@
+{
+  "name": "crew-bus-boarding-pass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "capture": "node .github/skills/capture-boarding-pass/scripts/capture.mjs"
+  },
+  "devDependencies": { "playwright-core": "1.65.1" }
+}
