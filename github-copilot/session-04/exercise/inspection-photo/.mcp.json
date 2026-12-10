@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "inspection-github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "X-MCP-Toolsets": "context,issues",
+        "X-MCP-Readonly": "true",
+        "Mcp-Param-owner": "arafattehsin",
+        "Mcp-Param-repo": "inspection-photo-workshop"
+      },
+      "tools": ["get_me", "issue_read"]
+    },
+    "inspection-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "tools": ["microsoft_docs_search", "microsoft_docs_fetch"]
+    }
+  }
+}

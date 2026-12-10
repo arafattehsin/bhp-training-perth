@@ -1,0 +1,29 @@
+@font-face { font-family: Barlow Condensed; src: url('fonts/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { color-scheme: light; --ink: #152b26; --leaf: #143e33; --sun: #ffcd59; --paper: #f7f4e9; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.5 'Segoe UI', sans-serif; }
+main { width: min(100% - 2.5rem, 62rem); margin: clamp(1rem, 5vh, 4rem) auto; }
+header { padding: 0 0 1.35rem; border-bottom: 2px solid var(--ink); }
+.route, dt, .stub { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 650; }
+h1, #board-stop, #pass-stop { font: 700 clamp(2.3rem, 5vw, 4.3rem)/1.02 'Barlow Condensed', 'Arial Narrow', sans-serif; margin: .3rem 0 0; }
+h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.views { display: grid; grid-template-columns: 1fr 1fr; margin: 1.5rem 0; gap: 1.25rem; align-items: stretch; }
+.departure, .ticket { padding: clamp(1.1rem, 3vw, 2rem); }
+.departure { background: var(--leaf); color: white; }
+dl { margin: 1.2rem 0 0; }
+dt { color: #d4e9df; }
+dd { margin: 0 0 .9rem; font-size: 1.35rem; }
+#board-stop { color: var(--sun); }
+small { font-size: .7em; }
+.ticket { background: var(--sun); border-radius: .25rem; }
+.stub { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; border-top: 2px dashed #8b712f; padding-top: .8rem; margin: 1.25rem 0 1rem; }
+#previous-stop { margin: .65rem 0 0; }
+form { border-top: 1px solid #a4ada4; padding: 1.25rem 0; }
+label { display: block; font-weight: 650; margin-bottom: .5rem; }
+.controls { display: flex; gap: .6rem; flex-wrap: wrap; }
+select, button { font: inherit; border: 1px solid var(--leaf); border-radius: .25rem; padding: .55rem .95rem; color: var(--ink); background: white; }
+button { cursor: pointer; }
+button[type=submit] { background: var(--leaf); color: white; }
+button:hover { filter: brightness(.92); }
+:focus-visible { outline: 3px solid #1669a3; outline-offset: 3px; }
+@media (max-width: 640px) { .views { grid-template-columns: 1fr; gap: .75rem; } }

@@ -1,0 +1,17 @@
+{
+  "month": "November 2026",
+  "teams": [
+    {
+      "name": "Travel",
+      "amount": "$4,000",
+      "direction": "more than planned",
+      "excerpts": ["Two extra site visits", "cost $4,000."]
+    },
+    {
+      "name": "Training",
+      "amount": "$2,500",
+      "direction": "less than planned",
+      "excerpts": ["We spent less than planned.", "We’re still checking why."]
+    }
+  ]
+}

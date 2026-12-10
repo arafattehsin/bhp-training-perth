@@ -1,0 +1,6 @@
+{
+  "memoryScope": "repository",
+  "memoryStoreResult": "Memory stored successfully.",
+  "freshSessionSuppliedMemory": "- Fact: Session 2 Port Hedland arrivals demo: arrivalTime uses the scheduled planned arrival when revised ETA is missing via train.revised ?? train.planned.\n- Citations: examples/rail-feed.mjs:12",
+  "citationNote": "The recorded source path has been adapted to the copy included with this exercise."
+}

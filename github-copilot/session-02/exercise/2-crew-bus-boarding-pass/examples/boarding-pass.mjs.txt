@@ -1,0 +1,8 @@
+import { activeStop } from './trip.mjs';
+
+export function boardingPass(trip) {
+  return {
+    boardAt: 'Board at ' + activeStop(trip),
+    previous: trip.reassignedStop ? 'Previously ' + trip.scheduledStop : ''
+  };
+}

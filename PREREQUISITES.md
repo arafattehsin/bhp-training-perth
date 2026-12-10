@@ -6,7 +6,11 @@ For Microsoft Foundry, follow the [laptop and Azure subscription setup guide](mi
 
 Use the GitHub account your organisation has enabled for Copilot. Windows users can start below. Mac users can go straight to [Set up your Mac](#set-up-your-mac). If your organisation manages software through a company portal, use its approved installers.
 
-### 1. Install the software
+### 1. Get the training files
+
+Clone this repository, or choose **Code → Download ZIP** on GitHub and extract it. Open the folder containing this file in VS Code. If you already have an earlier copy, run `git pull` in your clone or download and extract a fresh ZIP. Each Copilot guide is under **github-copilot → session-XX → exercise → README.md**.
+
+### 2. Install the software
 
 | Software | What to do on Windows |
 | --- | --- |
@@ -60,7 +64,7 @@ pwsh --version
 
 4. When a guide says to **open Terminal in a folder**, select that folder in Finder, Control-click it and choose **New Terminal at Folder** (it may be under **Services**). You can also open Terminal, type `cd` followed by a space, drag the folder into the window and press **Return**. To stop a running exercise server, press **Control+C**.
 
-### 2. Sign in to Copilot in VS Code
+### 3. Sign in to Copilot in VS Code
 
 1. Open **VS Code**. Press **Ctrl+Shift+P** on Windows or **Command+Shift+P** on Mac, choose **GitHub Copilot: Sign in** and complete the browser sign-in with your training account. If VS Code offers **Use AI Features** or **Set up Copilot**, select it first. [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot)
    On Windows, you can also open **Chat** with **Ctrl+Alt+I**. If the sign-in prompt appears above the message box, choose **Sign In** and use your training GitHub account.
@@ -70,7 +74,7 @@ pwsh --version
 2. Open **Chat** and start a **New Chat**. Check that you can select the **Copilot** session target and **Agent**. Open the model picker and check for **Copilot Fusion** or your organisation’s approved model.
 3. Open the **GitHub Copilot desktop app** separately. Confirm that you are signed in there too. Look for **Projects**, **Automations** and the option to add a local folder under **New**. On a managed account, your training contact can confirm access if a feature is missing.
 
-### 3. Check what your exercise uses
+### 4. Check what your exercise uses
 
 | Exercise | What to have ready |
 | --- | --- |

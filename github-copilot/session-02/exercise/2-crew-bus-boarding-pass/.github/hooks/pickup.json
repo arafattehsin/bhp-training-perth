@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [{
+      "type": "command",
+      "matcher": "apply_patch|edit|create",
+      "exec": "node",
+      "args": [".github/hooks/protect-pickup.mjs"],
+      "cwd": "."
+    }]
+  }
+}

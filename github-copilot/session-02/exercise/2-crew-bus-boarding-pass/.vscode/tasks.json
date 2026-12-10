@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Capture boarding pass",
+      "type": "process",
+      "command": "node",
+      "args": [".github/skills/capture-boarding-pass/scripts/capture.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}
