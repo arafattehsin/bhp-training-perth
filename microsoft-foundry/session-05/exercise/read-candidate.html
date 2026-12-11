@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read your Foundry candidate</title>
+<style>
+  :root { font: 100%/1.55 "Segoe UI", system-ui, sans-serif; color: #17243a; background: #fafbfd; }
+  main { max-width: 48rem; padding: 1rem; margin: 2rem auto; }
+  input, textarea, button { font: inherit; }
+  textarea { box-sizing: border-box; width: 100%; padding: .75rem; }
+  button { padding: .4rem .9rem; }
+  label { display: block; font-weight: 600; margin-bottom: .4rem; }
+</style>
+<main>
+  <h1>Read your Foundry candidate</h1>
+  <p>Choose the configuration file you downloaded from the candidate row in Foundry. This page reads it on your computer.</p>
+  <label for="file">Candidate configuration (.json)</label>
+  <input id="file" type="file" accept=".json,application/json">
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <label for="prompt">Candidate instructions</label>
+    <textarea id="prompt" rows="15" readonly></textarea>
+    <button id="copy" type="button">Copy instructions</button>
+  </section>
+</main>
+<script>
+  const file = document.querySelector("#file");
+  const result = document.querySelector("#result");
+  const promptText = document.querySelector("#prompt");
+  const status = document.querySelector("#status");
+
+  file.addEventListener("change", async () => {
+    const selected = file.files[0];
+    result.hidden = true;
+    status.textContent = "";
+    promptText.value = "";
+    if (!selected) return;
+    try {
+      const config = JSON.parse(await selected.text());
+      if (typeof config?.system_prompt !== "string" || !config.system_prompt.trim()) {
+        throw new Error("Missing candidate instructions");
+      }
+      if (selected !== file.files[0]) return;
+      promptText.value = config.system_prompt;
+      result.hidden = false;
+      status.textContent = "Ready to copy into the agent’s Instructions box.";
+    } catch {
+      if (selected === file.files[0]) {
+        status.textContent = "Choose the JSON file from Download config on the candidate row in Foundry.";
+      }
+    }
+  });
+
+  document.querySelector("#copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(promptText.value);
+      status.textContent = "Copied. Paste the instructions into your playground draft.";
+    } catch {
+      promptText.focus();
+      promptText.select();
+      status.textContent = "The instructions are selected. Press Ctrl+C on Windows or Command+C on Mac to copy them.";
+    }
+  });
+</script>
+</html>

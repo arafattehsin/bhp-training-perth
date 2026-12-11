@@ -1,0 +1,176 @@
+:root {
+  color-scheme: light;
+  font:
+    16px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #202f2b;
+  background: #f4f2ed;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1010px;
+  margin: 5vh auto;
+  padding: 0 22px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 1.3rem;
+  border-bottom: 3px solid #25483f;
+}
+h1 {
+  font:
+    normal clamp(2.5rem, 6vw, 4.5rem)/1.04 Georgia,
+    serif;
+  margin: 0;
+}
+header p {
+  margin: 0.55rem 0 0;
+  color: #495d56;
+  font-size: 0.9rem;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+section,
+aside {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #d4d9d4;
+  border-radius: 6px;
+}
+aside {
+  align-self: start;
+  background: #edf1e9;
+}
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid #82948b;
+  border-radius: 4px;
+  color: #213e34;
+  background: #fff;
+}
+button:hover {
+  background: #e1eae3;
+}
+button.primary {
+  background: #225143;
+  border-color: #225143;
+  color: white;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid #b95126;
+  outline-offset: 3px;
+}
+#transcript:empty {
+  display: none;
+}
+.turn {
+  padding: 0.65rem 0;
+  border-top: 1px solid #e0e6df;
+  overflow-wrap: anywhere;
+}
+.turn p {
+  margin: 0.2rem 0;
+}
+.turn strong,
+dt,
+label {
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+form {
+  margin-top: 1rem;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  padding: 0.65rem;
+  border: 1px solid #81968c;
+  border-radius: 4px;
+  margin: 0.4rem 0;
+}
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+#review {
+  margin: 0.8rem 0;
+  padding: 0.8rem;
+  background: #f8eacf;
+  border-radius: 4px;
+}
+#review .actions {
+  margin-top: 0.5rem;
+}
+#status {
+  min-height: 1.4em;
+  margin: 0.6rem 0 0;
+  color: #68411c;
+}
+dt {
+  color: #486354;
+}
+dd {
+  margin: 0 0 0.9rem;
+  font-size: 1.25rem;
+}
+details {
+  margin: 0.5rem 0;
+}
+summary {
+  color: #205540;
+  cursor: pointer;
+}
+pre {
+  background: #f2f4ef;
+  padding: 0.6rem;
+  white-space: pre-wrap;
+  font-size: 0.84rem;
+}
+audio {
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  main {
+    margin: 1rem auto;
+    padding: 0 12px;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  section,
+  aside {
+    padding: 1rem;
+  }
+  header {
+    align-items: end;
+  }
+  header button {
+    max-width: 8rem;
+  }
+}

@@ -1,0 +1,6 @@
+{"name":"umbrella","query":"I've lost my yellow umbrella.","ground_truth":"Where did you last see your yellow umbrella?"}
+{"name":"scarf","query":"I left my wool scarf in the lift.","ground_truth":"Draft for reception: A wool scarf was last seen in the lift."}
+{"name":"library","query":"I left something in the library.","ground_truth":"What item did you leave in the library?"}
+{"name":"missing","query":"Can you help me report something missing?","ground_truth":"What did you lose, and where did you last see it?"}
+{"name":"charger","query":"My phone charger is missing. I last used it at the hot desk.","ground_truth":"Draft for reception: A phone charger was last seen at the hot desk."}
+{"name":"glasses","query":"Has anyone handed in my reading glasses?","ground_truth":"Where did you last see your reading glasses?"}
